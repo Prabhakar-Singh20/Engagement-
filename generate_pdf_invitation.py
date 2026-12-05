@@ -281,11 +281,11 @@ def build_pdf() -> None:
     draw_divider(c, cx, arch_y + 24 * mm, half_w=95)
     draw_sprite_center(c, sprites["invite_msg"], cx, arch_y + 12 * mm)
 
-    # 5. Date, Program & Venue Card
+    # 5. Date, Program & Venue Card (No Maps Button)
     det_x = 18 * mm
     det_w = W - 36 * mm
-    det_y = 29 * mm
-    det_h = 62 * mm
+    det_y = 32 * mm
+    det_h = 56 * mm
 
     c.saveState()
     c.setFillColor(C_MAROON)
@@ -295,14 +295,14 @@ def build_pdf() -> None:
     c.roundRect(det_x, det_y, det_w, det_h, 8, stroke=1, fill=1)
     c.restoreState()
 
-    draw_sprite_center(c, sprites["date_main"], cx, det_y + det_h - 7.5 * mm)
-    draw_sprite_center(c, sprites["time_main"], cx, det_y + det_h - 14.5 * mm)
+    draw_sprite_center(c, sprites["date_main"], cx, det_y + det_h - 6.8 * mm)
+    draw_sprite_center(c, sprites["time_main"], cx, det_y + det_h - 13.3 * mm)
 
     # 3 Mini Program Boxes
     gap = 4 * mm
     box_w = (det_w - 14 * mm - 2 * gap) / 3.0
-    box_h = 14.5 * mm
-    box_y = det_y + det_h - 33 * mm
+    box_h = 14.2 * mm
+    box_y = det_y + det_h - 30.8 * mm
     start_bx = det_x + 7 * mm
 
     for idx, (tid, sid) in enumerate([("ev1_t", "ev1_s"), ("ev2_t", "ev2_s"), ("ev3_t", "ev3_s")]):
@@ -315,31 +315,13 @@ def build_pdf() -> None:
         c.setLineWidth(0.8)
         c.roundRect(bx, box_y, box_w, box_h, 5, stroke=1, fill=1)
         c.restoreState()
-        draw_sprite_center(c, sprites[tid], bx + box_w / 2.0, box_y + 9.5 * mm)
-        draw_sprite_center(c, sprites[sid], bx + box_w / 2.0, box_y + 4.3 * mm)
+        draw_sprite_center(c, sprites[tid], bx + box_w / 2.0, box_y + 9.4 * mm)
+        draw_sprite_center(c, sprites[sid], bx + box_w / 2.0, box_y + 4.2 * mm)
 
-    # Venue & Clickable Google Maps Button
-    draw_sprite_center(c, sprites["venue_lbl"], cx, det_y + 23.5 * mm)
-    draw_sprite_center(c, sprites["venue_name"], cx, det_y + 18 * mm)
-    draw_sprite_center(c, sprites["venue_addr"], cx, det_y + 12.5 * mm)
-
-    btn_w = 72 * mm
-    btn_h = 7.8 * mm
-    btn_x = cx - btn_w / 2.0
-    btn_y = det_y + 2.5 * mm
-
-    c.saveState()
-    c.setFillColor(C_GOLD_LIGHT)
-    c.setStrokeColor(C_GOLD)
-    c.setLineWidth(0.9)
-    c.roundRect(btn_x, btn_y, btn_w, btn_h, btn_h / 2.0, stroke=1, fill=1)
-    c.setFillColor(C_MAROON)
-    c.setFont("Helvetica-Bold", 9.5)
-    c.drawCentredString(cx, btn_y + 2.6 * mm, "Open Venue Location on Google Maps")
-    c.restoreState()
-
-    # Clickable PDF Link Annotation
-    c.linkURL(MAPS_URL, (btn_x, btn_y, btn_x + btn_w, btn_y + btn_h), relative=0)
+    # Venue Details
+    draw_sprite_center(c, sprites["venue_lbl"], cx, det_y + 18.8 * mm)
+    draw_sprite_center(c, sprites["venue_name"], cx, det_y + 12.6 * mm)
+    draw_sprite_center(c, sprites["venue_addr"], cx, det_y + 6.4 * mm)
 
     # 6. Footer / Sender
     draw_sprite_center(c, sprites["end_bless"], cx, 21.5 * mm)
